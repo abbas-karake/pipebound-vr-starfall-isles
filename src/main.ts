@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import { VRButton } from "three/addons/webxr/VRButton.js";
-import RAPIER from "@dimforge/rapier3d-compat";
+
 import "./styles.css";
 import { createInitialState, reduceGame, type State } from "./core/GameState";
 import { collect, createCollection } from "./gameplay/Rules";
@@ -679,13 +679,6 @@ addEventListener("resize", () => {
   renderer.setSize(innerWidth, innerHeight);
 });
 addEventListener("blur", () => keys.clear());
-try {
-  await (RAPIER.init as unknown as (options: object) => Promise<void>)({});
-} catch {
-  console.warn(
-    "Rapier initialization unavailable; using deterministic primitive fallback.",
-  );
-}
 if ("xr" in navigator) {
   const button = VRButton.createButton(renderer);
   button.id = "vr-button";
