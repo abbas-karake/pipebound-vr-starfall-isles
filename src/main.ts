@@ -608,7 +608,8 @@ function update(dt: number) {
   ) {
     rewardHit = true;
     seed("reward-seed", 1, 4.4, -1.8);
-    reward.material = new THREE.MeshStandardMaterial({ color: "#805d49" });
+    const rewardMaterial = reward.material as THREE.MeshStandardMaterial;
+    rewardMaterial.color.set("#805d49");
     score = applyScore(score, "reward-block");
   }
   if (
